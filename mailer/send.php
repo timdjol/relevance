@@ -11,7 +11,7 @@ header("Content-Type: text/html; charset=utf-8");
 $mail = new PHPMailer;
 $mail->CharSet = 'UTF-8';
 
-$mail->isSMTP();
+$mail->isSMTP(); 
 $mail->Host = '127.0.0.1';
 $mail->SMTPAuth = false;
 $mail->SMTPAutoTLS = false;
@@ -19,58 +19,36 @@ $mail->Port = 25;
 $mail->setFrom('info@relevance.kg', 'Relevance');
 $mail->addAddress('relevanceconsult@gmail.com');
 
+$recaptcha = $_POST['g-recaptcha-response'];
 
-// Прикрепление файлов
-  if (!empty($_FILES['userfile']['tmp_name']) && is_array($_FILES['userfile']['tmp_name'])) for ($ct = 0; $ct < count($_FILES['userfile']['tmp_name']); $ct++) {
-        $uploadfile = tempnam(sys_get_temp_dir(), sha1($_FILES['userfile']['name'][$ct]));
-        $filename = $_FILES['userfile']['name'][$ct];
-        if (move_uploaded_file($_FILES['userfile']['tmp_name'][$ct], $uploadfile)) {
-            $mail->addAttachment($uploadfile, $filename);
-        } else {
-            $msg .= 'Failed to move file to ' . $uploadfile;
-        }
-    }
-    
-    if (!empty($_FILES['snils']['tmp_name']) && is_array($_FILES['snils']['tmp_name'])) for ($ct = 0; $ct < count($_FILES['snils']['tmp_name']); $ct++) {
-        $uploadfile = tempnam(sys_get_temp_dir(), sha1($_FILES['snils']['name'][$ct]));
-        $filename = $_FILES['snils']['name'][$ct];
-        if (move_uploaded_file($_FILES['snils']['tmp_name'][$ct], $uploadfile)) {
-            $mail->addAttachment($uploadfile, $filename);
-        } else {
-            $msg .= 'Failed to move file to ' . $uploadfile;
-        }
-    } 
-    
-    if (!empty($_FILES['income']['tmp_name']) && is_array($_FILES['income']['tmp_name'])) for ($ct = 0; $ct < count($_FILES['income']['tmp_name']); $ct++) {
-        $uploadfile = tempnam(sys_get_temp_dir(), sha1($_FILES['income']['name'][$ct]));
-        $filename = $_FILES['income']['name'][$ct];
-        if (move_uploaded_file($_FILES['income']['tmp_name'][$ct], $uploadfile)) {
-            $mail->addAttachment($uploadfile, $filename);
-        } else {
-            $msg .= 'Failed to move file to ' . $uploadfile;
-        }
-    }   
-                                 
-// Письмо
-$mail->isHTML(true); 
-$mail->Subject = "Заявка с сайта Relevance"; // Заголовок письма
-$mail->Body    = "<table style='width: 100%;'>
+//Сразу проверяем, что он не пустой
+if (!empty($recaptcha)) {
+	//Получаем HTTP от recaptcha
+	$recaptcha = $_REQUEST['g-recaptcha-response'];
+
+	// Письмо
+	$mail->isHTML(true);
+	$mail->Subject = "Заявки с сайта Relevance"; // Заголовок письма
+	$mail->Body    = "<table style='width: 100%;'>
 <tr style='background-color: #f8f8f8;'>
-<td style='padding: 10px; border: #e9e9e9 1px solid;'><b>Эл.почта:</b></td><td style='padding: 10px; border: #e9e9e9 1px solid;'>$email</td> 
+<td style='padding: 10px; border: #e9e9e9 1px solid;'><b>Имя:</b></td><td style='padding: 10px; border: #e9e9e9 1px solid;'>$name</td> 
+</tr>>
+<tr style='background-color: #f8f8f8;'>
+<td style='padding: 10px; border: #e9e9e9 1px solid;'><b>Сообщение</b></td><td style='padding: 10px; border: #e9e9e9 1px solid;'>$message</td> 
 </tr>
 </table>
-
-
 "; // Текст письма
 
-// Результат
-if(!$mail->send()) {
-    http_response_code(500);
-    error_log('relevance mailer send.php: ' . $mail->ErrorInfo);
-    echo 'Письмо не отправлено';
-} else { 
-    echo '<h1>Спасибо ваша заявка принята!</h1>';
-    echo '<p>Мы с Вами скоро свяжемся</p>';
+	// Результат
+	if (!$mail->send()) {
+		echo 'Письмо не отправлено';
+		echo 'Ошибка: ' . $mail->ErrorInfo;
+	} else {
+		echo '<h1>Спасибо ваша заявка принята!</h1>';
+		echo '<p>Мы с Вами скоро свяжемся</p>';
+	}
+} else {
+	//Капча не введена, сообщаем пользователю, все закрываем стираем и так далее
 }
 ?>
 
@@ -90,6 +68,6 @@ if(!$mail->send()) {
 </style>
 <script>
         setTimeout(function () {
-           window.location.href= 'http://relevance.kg/'; 
+           window.location.href= 'https://relevance.kg/'; 
         },3000); 
     </script>

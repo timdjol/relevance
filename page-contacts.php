@@ -51,7 +51,7 @@ get_header(); ?>
 					            echo '<li><a href="tel:'.$phone2.'">'.$phone2.' <img src="'.get_stylesheet_directory_uri().'/img/phone.svg" alt=""></a></a></li>';
 					        }
 					        if($phone3){
-					            echo '<li><a href="tel:'.$phone3.'">'.$phone3.' <img src="'.get_stylesheet_directory_uri().'/img/phone.svg" alt=""></a></a></li>';
+					            echo '<li><a href="tel:'.$phone3.'">'.$phone1.' <img src="'.get_stylesheet_directory_uri().'/img/phone.svg" alt=""></a></a></li>';
 					        }
 					   ?>
 					</ul>
@@ -62,7 +62,7 @@ get_header(); ?>
 				</div>
 				<div class="contacts-item address" data-aos="fade-left" data-aos-duration="2000"->
 					<h3>Наш адрес</h3>
-					<div class="descr"><a target="_blank" href="https://2gis.kg/bishkek/firm/70000001051597883/center/74.5782%2C42.8787/zoom/17.9897"><?php the_field('address', 'option'); ?></a></div>
+					<div class="descr"><a target="_blank" href="https://2gis.kg/bishkek/search/%E2%80%8B%D1%83%D0%BB.%20%D0%A4%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%BE%D0%B2%D0%B0%2043/geo/15763234350959674/74.605319%2C42.858898?m=74.605122%2C42.860254%2F16.13"><?php the_field('address', 'option'); ?></a></div>
 					<!-- <div class="btn-wrap">
 						<a href="" class="more">Показать на карте</a>
 					</div> -->
@@ -70,7 +70,8 @@ get_header(); ?>
 			</div>
 			<div class="col-xl-1 col-lg-1 d-xl-block d-lg-block d-none"></div>
 			<div class="col-lg-5 col-md-12">
-				<form class="form-cont">
+			    <script src='https://www.google.com/recaptcha/api.js'></script>
+				<form class="form-cont" method="post" action="https://relevance.kg/wp-content/themes/relevance/mailer/sendcont.php">
 					<h3>Консультация</h3>
 					<div class="success">
 						<p>Спасибо за заявку!</p>
@@ -79,7 +80,8 @@ get_header(); ?>
 						<input type="text" placeholder="Ваше имя*" name="name">
 					</div>
 					<div class="form-group">
-						<input type="text" placeholder="Ваш номер телефона*" name="phone">
+						<input type="text" id="phone" placeholder="Ваш номер телефона*" name="phone">
+						<div class="output" id="output"></div>
 					</div>
 					<div class="form-group">
 						<input type="text" placeholder="Ваше электронная почта*" name="email">
@@ -90,7 +92,7 @@ get_header(); ?>
 						<select name="time" id="">
 							<option value="09.00 - 10.00">09.00 - 10.00</option>
 							<option value="10.00 - 11.00">10.00 - 11.00</option>
-							<option value="11.00 - 12.00">11.00 - 12.00</option>
+							<option value="11.00 - 11.00">11.00 - 12.00</option>
 							<option value="12.00 - 13.00">12.00 - 13.00</option>
 							<option value="13.00 - 14.00">13.00 - 14.00</option>
 							<option value="14.00 - 15.00">14.00 - 15.00</option>
@@ -103,6 +105,10 @@ get_header(); ?>
 						<label for="">Укажите удобную для вас дату</label>
 						<input type="date" placeholder="14 января 2021" name="date">
 					</div>
+					<div class="form-group">
+                        <div class="g-recaptcha" data-sitekey="6LfapBMsAAAAAIrtTQCTW5eHHBmPr7zmGelM1Fa4"></div>
+                    	<span id="captcha_error" class="text-danger"></span>
+                    </div>
 					<button class="btn" id="send">Оставить заявку</button>
 				</form>
 			</div>
@@ -111,19 +117,7 @@ get_header(); ?>
 </div>
 
 <div class="map contacts-map">
-				    <script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script>
-				    <script charset="utf-8">
-				        new DGWidgetLoader({
-				            "width": "100%",
-				            "height": 400,
-				            "scrollWheelZoom": false,
-				            "zoomControl": true,
-				            "borderColor": "#a3a3a3",
-				            "pos": { "lat": 42.878688, "lon": 74.578238, "zoom": 16 },
-				            "opt": { "city": "bishkek" },
-				            "org": [{ "id": "70000001051597883" }]
-				        });
-				    </script>
+				    <a class="dg-widget-link" href="http://2gis.kg/bishkek/firm/70000001051597883/center/74.60538625717165,42.85976544162304/zoom/16?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=bigMap">Посмотреть на карте Бишкека</a><div class="dg-widget-link"><a href="http://2gis.kg/bishkek/firm/70000001051597883/photos/70000001051597883/center/74.60538625717165,42.85976544162304/zoom/17?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=photos">Фотографии компании</a></div><div class="dg-widget-link"><a href="http://2gis.kg/bishkek/center/74.605386,42.858893/zoom/16/routeTab/rsType/bus/to/74.605386,42.858893╎Relevance consulting company, консалтинговая компания?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=route">Найти проезд до Relevance consulting company, консалтинговая компания</a></div><script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script><script charset="utf-8">new DGWidgetLoader({"width":1200,"height":450,"borderColor":"#a3a3a3","pos":{"lat":42.85976544162304,"lon":74.60538625717165,"zoom":16},"opt":{"city":"bishkek"},"org":[{"id":"70000001051597883"}]});</script><noscript style="color:#c00;font-size:16px;font-weight:bold;">Виджет карты использует JavaScript. Включите его в настройках вашего браузера.</noscript>
 				</div>
 				
 

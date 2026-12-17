@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 /***
  *Template name: Услуги
@@ -33,7 +33,6 @@ get_header(); ?>
 						<div class="homeservice-item" data-aos="zoom-in" data-aos-duration="2000">
 							<img src="<?php the_sub_field('image'); ?>" alt="<?php the_sub_field('title'); ?>">
 							<h4><?php the_sub_field('title'); ?></h4>
-							<?php the_sub_field('descr'); ?>
 						</div>
 					</div>
 			<?php endwhile;

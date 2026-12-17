@@ -16,6 +16,12 @@
 	</div>
 </div>
 
+<style>
+    .page{
+        padding-bottom: 200px;
+    }
+</style>
+				
 <div class="page">
 	<div class="container">
 		<div class="row">
